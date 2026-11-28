@@ -1,0 +1,86 @@
+/* Settings — dark glass surface matching the reference */
+.root {
+  min-height: 100vh;
+  padding: 24px;
+  font-family: var(--font);
+  background: var(--flyout-bg, #1a1a1c);
+  color: var(--text-primary, #fff);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.title { font-size: 20px; font-weight: var(--fw-semi); color: var(--text-primary); }
+
+/* Card-style sections */
+.section {
+  background: rgba(255,255,255,0.045);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.sectionTitle {
+  font-size: 11px; font-weight: var(--fw-semi);
+  text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--text-tertiary);
+  padding: 10px 16px 2px;
+}
+
+.row {
+  display: flex; align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  gap: 12px;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  min-height: 44px;
+}
+.row:last-child { border-bottom: none; }
+.rowLabel { font-size: var(--fs-val); color: var(--text-primary); flex-shrink: 0; }
+.rowControl { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+
+/* Pill group buttons */
+.pills { display: flex; gap: 4px; flex-wrap: wrap; }
+.pill {
+  all: unset; cursor: pointer;
+  padding: 4px 11px; border-radius: 20px;
+  font-size: var(--fs-sm); color: var(--text-secondary);
+  background: rgba(255,255,255,0.055);
+  border: 1px solid rgba(255,255,255,0.07);
+  transition: background var(--dur-fast), color var(--dur-fast);
+}
+.pill:hover { background: rgba(255,255,255,0.09); color: var(--text-primary); }
+.pillActive {
+  background: var(--accent) !important;
+  color: white !important; border-color: transparent !important;
+}
+
+/* Colour swatch */
+.colorInput {
+  width: 34px; height: 26px; padding: 0;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 7px; cursor: pointer; background: none;
+}
+
+/* iOS-style toggle switch */
+.toggle {
+  all: unset; cursor: pointer;
+  width: 42px; height: 24px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.1);
+  position: relative;
+  transition: background var(--dur-normal) var(--ease-out);
+  flex-shrink: 0;
+}
+.toggleOn { background: var(--accent); border-color: transparent; }
+.thumb {
+  position: absolute; top: 3px; left: 3px;
+  width: 16px; height: 16px; border-radius: 50%;
+  background: white;
+  transition: transform var(--dur-normal) var(--ease-spring);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+}
+.toggleOn .thumb { transform: translateX(18px); }
+
+.footer { display: flex; justify-content: center; padding-top: 4px; }
+.version { font-size: var(--fs-xs); color: var(--text-tertiary); }

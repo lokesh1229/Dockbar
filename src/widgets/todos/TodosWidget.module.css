@@ -1,0 +1,230 @@
+/* ── Tile ─────────────────────────────────────────────────────────────────── */
+
+.tile {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: var(--tile-pad-y) var(--tile-pad-x);
+  border-radius: var(--tile-radius);
+  background: var(--tile-bg);
+  border: 1px solid var(--border);
+  transition:
+    background var(--dur-fast) var(--ease-out),
+    transform  var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
+  cursor: default;
+  min-width: 32px;
+}
+
+.tile:hover {
+  background: var(--tile-bg-hover);
+  transform: translateY(-2px);
+}
+
+.tile.active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent-glow);
+}
+
+.tileIcon {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.tileLabel {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.tileText {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+}
+
+.tileDone {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 11px;
+  font-weight: var(--font-weight-semi);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+/* ── Flyout ───────────────────────────────────────────────────────────────── */
+
+.flyout {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px;
+  min-width: 260px;
+  max-height: 400px;
+}
+
+.addRow {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.addInput {
+  flex: 1;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--tile-bg);
+  color: var(--text-primary);
+  font-size: var(--font-size-sm);
+  outline: none;
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+
+.addInput:focus {
+  border-color: var(--accent);
+}
+
+.addInput::placeholder {
+  color: var(--text-tertiary);
+}
+
+.addBtn {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 20px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border: none;
+  flex-shrink: 0;
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+
+.addBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.todoList {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.todoList::-webkit-scrollbar {
+  width: 4px;
+}
+
+.todoList::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 2px;
+}
+
+.emptyHint {
+  font-size: var(--font-size-sm);
+  color: var(--text-tertiary);
+  text-align: center;
+  padding: 16px 0;
+}
+
+.sectionLabel {
+  font-size: 11px;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 8px 0 2px;
+}
+
+.todoRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 2px;
+  border-radius: 6px;
+  transition: background var(--dur-fast) var(--ease-out);
+}
+
+.todoRow:hover {
+  background: var(--tile-bg-hover);
+}
+
+.todoRowDone {
+  opacity: 0.6;
+}
+
+.checkBtn {
+  color: var(--text-secondary);
+  padding: 2px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  background: none;
+  border: none;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.checkBtn:hover {
+  color: var(--accent);
+}
+
+.checkDone {
+  color: var(--accent);
+}
+
+.todoText {
+  flex: 1;
+  font-size: var(--font-size-sm);
+  color: var(--text-primary);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.todoTextDone {
+  text-decoration: line-through;
+  color: var(--text-secondary);
+}
+
+.deleteBtn {
+  color: var(--text-tertiary);
+  padding: 2px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  background: none;
+  border: none;
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+
+.todoRow:hover .deleteBtn {
+  opacity: 1;
+}
+
+.deleteBtn:hover {
+  color: #FF3B30;
+}

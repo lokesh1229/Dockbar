@@ -1,0 +1,159 @@
+/* ── Tile ─────────────────────────────────────────────────────────────────── */
+
+.tile {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: var(--tile-pad-y) var(--tile-pad-x);
+  border-radius: var(--tile-radius);
+  background: var(--tile-bg);
+  border: 1px solid var(--border);
+  transition:
+    background var(--dur-fast) var(--ease-out),
+    transform  var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
+  cursor: default;
+  min-width: 32px;
+}
+
+.tile:hover {
+  background: var(--tile-bg-hover);
+  transform: translateY(-2px);
+}
+
+.tile.active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent-glow);
+}
+
+.tile.muted .icon {
+  color: var(--text-tertiary);
+}
+
+.icon {
+  display: flex;
+  align-items: center;
+  color: var(--text-primary);
+  flex-shrink: 0;
+}
+
+.levelText {
+  font-size: var(--font-size-sm);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+  min-width: 32px;
+}
+
+/* ── Flyout ───────────────────────────────────────────────────────────────── */
+
+.flyout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 20px 24px;
+  min-width: 160px;
+}
+
+.flyoutHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.flyoutIcon {
+  display: flex;
+  align-items: center;
+  color: var(--text-primary);
+}
+
+.flyoutLevel {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semi);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+  min-width: 44px;
+}
+
+/* Vertical slider */
+.sliderWrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.slider {
+  writing-mode: vertical-lr;
+  direction: rtl;
+  appearance: slider-vertical;
+  width: 6px;
+  height: 120px;
+  accent-color: var(--accent);
+  cursor: pointer;
+  background: var(--tile-bg-hover);
+  border-radius: 3px;
+  outline: none;
+}
+
+.slider:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* WebKit thumb / track */
+.slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--accent);
+  cursor: pointer;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+}
+
+.slider::-webkit-slider-runnable-track {
+  width: 6px;
+  border-radius: 3px;
+  background: var(--tile-bg-hover);
+}
+
+.sliderTrackLabels {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 120px;
+  font-size: 11px;
+  color: var(--text-tertiary);
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+
+.muteBtn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-size: var(--font-size-sm);
+  background: var(--tile-bg-hover);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+
+.muteBtn:hover {
+  color: var(--text-primary);
+  background: var(--surface-hover);
+}
+
+.muteBtnActive {
+  background: rgba(255, 59, 48, 0.12);
+  border-color: rgba(255, 59, 48, 0.4);
+  color: #FF3B30;
+}
+
+.muteBtnActive:hover {
+  background: rgba(255, 59, 48, 0.2);
+  color: #FF3B30;
+}

@@ -1,0 +1,47 @@
+/* Reference: right-side tile. Time in semibold tabular, tiny date below */
+.tile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 1px;
+  padding: var(--tile-pad-y) var(--tile-pad-x);
+  border-radius: var(--tile-radius);
+  background: var(--tile-bg);
+  border: 1px solid var(--tile-border);
+  min-width: 86px;
+  height: calc(var(--dock-h) - 10px);
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+.tile:hover { background: var(--tile-bg-hover); transform: translateY(-1px); }
+.tile.active { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent-dim); }
+
+.time {
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-semi);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.date {
+  font-size: var(--fs-xs);
+  color: var(--text-tertiary);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* Flyout */
+.flyout { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 20px 24px; }
+.flyoutTime {
+  font-size: 44px; font-weight: 300;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+  letter-spacing: -0.03em;
+}
+.flyoutDate { font-size: var(--fs-md); color: var(--text-secondary); }
+.flyoutSettings { display: flex; flex-direction: column; gap: 8px; width: 100%; border-top: 1px solid var(--divider); padding-top: 12px; }
+.toggle { display: flex; align-items: center; gap: 8px; font-size: var(--fs-sm); color: var(--text-secondary); cursor: pointer; }
+.toggle input { accent-color: var(--accent); width: 14px; height: 14px; }

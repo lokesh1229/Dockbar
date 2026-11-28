@@ -1,0 +1,66 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   DockBar design tokens — matches reference UI exactly
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ── Dock sizes ───────────────────────────────────────────────── */
+  --dock-h-small:  44px;
+  --dock-h-medium: 56px;
+  --dock-h-large:  72px;
+  --dock-h: var(--dock-h-medium);
+
+  /* ── Tile geometry (from reference: ~13px radius, 10-12px pad) ── */
+  --tile-radius:    13px;
+  --tile-radius-lg: 16px;
+  --tile-pad-x:     10px;
+  --tile-pad-y:     6px;
+  --tile-gap:       6px;         /* gap between tiles */
+  --zone-pad:       8px;         /* padding inside each zone */
+
+  /* ── Icon sizes ──────────────────────────────────────────────── */
+  --icon-sm:   18px;
+  --icon-md:   22px;
+  --icon-app:  28px;             /* app icons in apps zone */
+
+  /* ── Typography (Segoe UI Variable, tabular nums for values) ─── */
+  --font:       "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  --fs-xs:      10px;
+  --fs-sm:      11px;
+  --fs-md:      12px;
+  --fs-val:     13px;            /* widget value text */
+  --fs-lg:      15px;            /* large values like time */
+  --fs-xl:      18px;
+  --fw-normal:  400;
+  --fw-medium:  500;
+  --fw-semi:    600;
+  --fw-bold:    700;
+
+  /* ── Z-layers ────────────────────────────────────────────────── */
+  --z-dock:    10;
+  --z-flyout:  200;
+  --z-tooltip: 300;
+  --z-modal:   400;
+  --z-menu:    500;
+
+  /* ── Motion ─────────────────────────────────────────────────── */
+  --dur-fast:    100ms;
+  --dur-normal:  160ms;
+  --dur-slow:    260ms;
+  --ease-out:    cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* ── Accent ──────────────────────────────────────────────────── */
+  --accent:      #0A84FF;
+  --accent-dim:  rgba(10, 132, 255, 0.18);
+  --accent-glow: rgba(10, 132, 255, 0.35);
+  --red:         #FF3B30;
+  --green:       #32D74B;
+  --orange:      #FF9F0A;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms; --dur-normal: 0ms;
+    --dur-slow: 0ms; --ease-spring: linear;
+  }
+}

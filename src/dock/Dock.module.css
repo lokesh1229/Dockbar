@@ -1,0 +1,61 @@
+/* Root dock strip — matches reference screenshot geometry */
+.dock {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  height: var(--dock-h);
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+
+  background: var(--dock-bg);
+  border-top: 1px solid var(--dock-border);
+  box-shadow: var(--dock-shadow);
+  backdrop-filter: var(--backdrop, none);
+  -webkit-backdrop-filter: var(--backdrop, none);
+  z-index: var(--z-dock);
+
+  /* Liquid glass top-edge specular highlight */
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--glass-top, none);
+    pointer-events: none;
+    border-radius: inherit;
+    z-index: 0;
+  }
+}
+
+.dock[data-edge="top"] {
+  top: 0; bottom: unset;
+  border-top: none;
+  border-bottom: 1px solid var(--dock-border);
+}
+
+/* Floating pill mode — reference shows a horizontally centered floating bar */
+.dock.floating {
+  left: 50%;
+  right: unset;
+  transform: translateX(-50%);
+  width: max-content;
+  min-width: 500px;
+  max-width: calc(100vw - 24px);
+  border-radius: var(--pill-radius, 18px);
+  bottom: 8px;
+  border: 1px solid var(--dock-border);
+}
+
+.dock.floating[data-edge="top"] { top: 8px; bottom: unset; }
+
+/* Everything inside sits above the ::before pseudo */
+.dock > * { position: relative; z-index: 1; }
+
+/* Thin vertical rule between apps and widgets zones */
+.divider {
+  width: 1px;
+  align-self: stretch;
+  margin: 10px 2px;
+  background: var(--divider);
+  flex-shrink: 0;
+  opacity: 0.6;
+}

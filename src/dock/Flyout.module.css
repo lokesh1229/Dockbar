@@ -1,0 +1,58 @@
+/* Reference flyout: dark #1a1a1c surface, 16px radius, arrow, fade+scale in */
+.panel {
+  position: fixed;
+  min-width: 220px;
+  max-width: 400px;
+  background: var(--flyout-bg, #1a1a1c);
+  backdrop-filter: var(--backdrop, none);
+  -webkit-backdrop-filter: var(--backdrop, none);
+  border: 1px solid var(--flyout-border, rgba(255,255,255,0.1));
+  border-radius: var(--tile-radius-lg);
+  box-shadow: 0 12px 48px rgba(0,0,0,0.65), 0 2px 8px rgba(0,0,0,0.4);
+  z-index: var(--z-flyout);
+  overflow: hidden;
+  animation: flyIn var(--dur-normal) var(--ease-out) both;
+  transform-origin: bottom center;
+}
+.panel.below { transform-origin: top center; }
+
+@keyframes flyIn {
+  from { opacity: 0; transform: scale(0.93) translateY(6px); }
+  to   { opacity: 1; transform: scale(1)    translateY(0); }
+}
+
+/* Arrow pointer */
+.arrow {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0; height: 0;
+}
+.arrowAbove {
+  bottom: -6px;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 6px solid var(--flyout-border, rgba(255,255,255,0.1));
+}
+.arrowAbove::after {
+  content: "";
+  position: absolute;
+  left: -5px; top: -7px;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 5px solid var(--flyout-bg, #1a1a1c);
+}
+.arrowBelow {
+  top: -6px;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-bottom: 6px solid var(--flyout-border, rgba(255,255,255,0.1));
+}
+.arrowBelow::after {
+  content: "";
+  position: absolute;
+  left: -5px; top: 1px;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-bottom: 5px solid var(--flyout-bg, #1a1a1c);
+}

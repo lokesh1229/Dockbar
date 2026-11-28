@@ -1,0 +1,160 @@
+/* ── Tile ─────────────────────────────────────────────────────────────────── */
+
+.tile {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: var(--tile-pad-y) var(--tile-pad-x);
+  border-radius: var(--tile-radius);
+  background: var(--tile-bg);
+  border: 1px solid var(--border);
+  transition:
+    background var(--dur-fast) var(--ease-out),
+    transform  var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
+  cursor: default;
+  min-width: 32px;
+}
+
+.tile:hover {
+  background: var(--tile-bg-hover);
+  transform: translateY(-2px);
+}
+
+.tile.active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent-glow);
+}
+
+.tile.running {
+  border-color: rgba(10, 132, 255, 0.5);
+}
+
+.icon {
+  font-size: 15px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.time {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semi);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+
+.ctrlBtnSmall {
+  font-size: 11px;
+  padding: 2px 5px;
+  border-radius: 6px;
+  background: var(--tile-bg-hover);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+  flex-shrink: 0;
+}
+
+.ctrlBtnSmall:hover {
+  color: var(--text-primary);
+  background: var(--surface-hover);
+}
+
+/* ── Flyout ───────────────────────────────────────────────────────────────── */
+
+.flyout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 20px 24px 16px;
+  min-width: 240px;
+}
+
+.flyoutTime {
+  font-size: 44px;
+  font-weight: 300;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ctrlBtn {
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-size: var(--font-size-sm);
+  background: var(--tile-bg-hover);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+
+.ctrlBtn:hover:not(:disabled) {
+  color: var(--text-primary);
+  background: var(--surface-hover);
+}
+
+.ctrlBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.ctrlBtnPrimary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  font-weight: var(--font-weight-semi);
+}
+
+.ctrlBtnPrimary:hover:not(:disabled) {
+  opacity: 0.88;
+  color: #fff;
+}
+
+/* Lap list */
+.lapList {
+  width: 100%;
+  max-height: 180px;
+  overflow-y: auto;
+  border-top: 1px solid var(--divider);
+  padding-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.lapList::-webkit-scrollbar {
+  width: 4px;
+}
+
+.lapList::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 2px;
+}
+
+.lapRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 2px;
+  font-size: var(--font-size-sm);
+}
+
+.lapIndex {
+  color: var(--text-secondary);
+}
+
+.lapTime {
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+  font-weight: var(--font-weight-semi);
+}

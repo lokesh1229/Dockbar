@@ -1,0 +1,85 @@
+/* Reference: audio waveform icon + "Speakers" label + volume slider + toggle */
+.tile {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: var(--tile-pad-y) 10px;
+  height: calc(var(--dock-h) - 10px);
+  border-radius: var(--tile-radius);
+  background: var(--tile-bg);
+  border: 1px solid var(--tile-border);
+  cursor: pointer;
+  min-width: 48px;
+  transition: background var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+  -webkit-app-region: no-drag;
+}
+.tile:hover { background: var(--tile-bg-hover); transform: translateY(-1px); }
+.tile:hover .controls { opacity: 1; }
+.tile.active { border-color: var(--accent); }
+
+/* Wide playing tile */
+.wide { min-width: 190px; }
+
+.idleIcon { color: var(--text-tertiary); }
+
+/* Circular album art — 32px, rounded */
+.art {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--surface-raised, #242428);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.art img { width: 100%; height: 100%; object-fit: cover; }
+
+.trackInfo {
+  display: flex; flex-direction: column; gap: 1px;
+  overflow: hidden; flex: 1; min-width: 0;
+}
+.title {
+  font-size: var(--fs-sm); font-weight: var(--fw-semi);
+  color: var(--text-primary);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.artist {
+  font-size: var(--fs-xs); color: var(--text-secondary);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+.controls {
+  display: flex; align-items: center; gap: 2px;
+  opacity: 0; transition: opacity var(--dur-fast) var(--ease-out);
+}
+.controls button {
+  all: unset; cursor: pointer;
+  color: var(--text-secondary); padding: 4px; border-radius: 6px;
+  display: flex; align-items: center;
+}
+.controls button:hover { color: var(--text-primary); background: var(--surface-hover); }
+.playBtn { color: var(--text-primary) !important; }
+
+/* Flyout */
+.flyout { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 20px 22px; min-width: 260px; }
+.flyoutArt {
+  width: 96px; height: 96px; border-radius: 12px; overflow: hidden;
+  background: var(--surface-raised); display: flex; align-items: center; justify-content: center;
+}
+.flyoutArt img { width: 100%; height: 100%; object-fit: cover; }
+.flyoutTitle { font-size: 16px; font-weight: var(--fw-semi); color: var(--text-primary); text-align: center; }
+.flyoutArtist { font-size: var(--fs-md); color: var(--text-secondary); text-align: center; }
+.flyoutAlbum  { font-size: var(--fs-xs); color: var(--text-tertiary); text-align: center; }
+.progress { width: 100%; height: 3px; background: var(--tile-bg); border-radius: 2px; overflow: hidden; margin-top: 4px; }
+.progressFill { height: 100%; background: var(--accent); transition: width 1s linear; }
+.times { width: 100%; display: flex; justify-content: space-between; font-size: 10px; color: var(--text-tertiary); font-variant-numeric: tabular-nums; }
+.flyoutControls { display: flex; align-items: center; gap: 14px; }
+.flyoutControls button {
+  all: unset; cursor: pointer; color: var(--text-secondary);
+  border-radius: 50%; padding: 8px; display: flex; align-items: center;
+}
+.flyoutControls button:hover { color: var(--text-primary); background: var(--surface-hover); }
+.flyoutPlay {
+  color: white !important;
+  background: var(--accent) !important;
+  border-radius: 50%; padding: 10px !important;
+}

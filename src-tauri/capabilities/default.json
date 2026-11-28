@@ -1,0 +1,23 @@
+{
+  "$schema": "https://schema.tauri.app/config/2/capability.json",
+  "identifier": "default",
+  "description": "Default DockBar capability set – locked to minimum required permissions.",
+  "local": true,
+  "windows": ["dock", "settings", "picker"],
+  "permissions": [
+    "core:default",
+    "shell:allow-open",
+    "fs:allow-app-read-recursive",
+    "fs:allow-app-write-recursive",
+    "fs:allow-appdata-read-recursive",
+    "fs:allow-appdata-write-recursive",
+    "notification:default",
+    "autostart:allow-enable",
+    "autostart:allow-disable",
+    "autostart:allow-is-enabled",
+    "process:allow-restart",
+    "process:allow-exit",
+    "global-shortcut:allow-register",
+    "global-shortcut:allow-unregister"
+  ]
+}

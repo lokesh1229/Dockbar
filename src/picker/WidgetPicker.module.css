@@ -1,0 +1,143 @@
+/* Reference: dark glass panel, 220px sidebar, scrollable right grid */
+.root {
+  display: flex;
+  height: 100vh;
+  background: var(--flyout-bg, #1a1a1c);
+  color: var(--text-primary, #fff);
+  font-family: var(--font);
+  overflow: hidden;
+}
+
+/* ── Left sidebar ─────────────────────────────────────────────────────────── */
+.sidebar {
+  width: 220px;
+  flex-shrink: 0;
+  border-right: 1px solid var(--divider, rgba(255,255,255,0.08));
+  display: flex;
+  flex-direction: column;
+  padding: 16px 8px 16px;
+  gap: 2px;
+  overflow-y: auto;
+}
+
+.searchWrap {
+  position: relative;
+  margin-bottom: 10px;
+  padding: 0 4px;
+}
+.searchIcon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-tertiary);
+  pointer-events: none;
+}
+.searchInput {
+  width: 100%;
+  padding: 7px 10px 7px 32px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.08);
+  color: var(--text-primary);
+  font-family: var(--font);
+  font-size: var(--fs-md);
+  outline: none;
+}
+.searchInput::placeholder { color: var(--text-tertiary); }
+.searchInput:focus { border-color: var(--accent); background: rgba(255,255,255,0.09); }
+
+.groupBtn {
+  all: unset;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  font-size: var(--fs-md);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background var(--dur-fast), color var(--dur-fast);
+  width: 100%;
+}
+.groupBtn:hover { background: var(--surface-hover); color: var(--text-primary); }
+.groupActive {
+  background: var(--accent) !important;
+  color: white !important;
+  font-weight: var(--fw-medium);
+}
+.groupIcon { width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; opacity: 0.7; }
+.groupActive .groupIcon { opacity: 1; }
+
+/* ── Main content ─────────────────────────────────────────────────────────── */
+.main {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.mainHeader {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.mainTitle { font-size: 18px; font-weight: var(--fw-semi); color: var(--text-primary); }
+.mainCount { font-size: var(--fs-md); color: var(--text-tertiary); }
+.mainClose {
+  all: unset; cursor: pointer; margin-left: auto;
+  color: var(--text-secondary); padding: 4px; border-radius: 6px;
+  font-size: 18px; line-height: 1;
+}
+.mainClose:hover { color: var(--text-primary); background: var(--surface-hover); }
+
+/* Group section */
+.groupSection { display: flex; flex-direction: column; gap: 12px; }
+.groupLabel {
+  display: flex; align-items: center; gap: 8px;
+  font-size: var(--fs-sm); font-weight: var(--fw-semi);
+  color: var(--text-secondary);
+  text-transform: uppercase; letter-spacing: 0.08em;
+}
+
+/* Widget card grid */
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 12px 10px;
+  background: rgba(255,255,255,0.045);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 14px;
+  cursor: grab;
+  transition: background var(--dur-fast), transform var(--dur-fast);
+  user-select: none;
+  min-width: 120px;
+}
+.card:hover { background: rgba(255,255,255,0.08); transform: translateY(-2px); }
+.card:active { cursor: grabbing; transform: translateY(0); }
+
+.preview { pointer-events: none; display: flex; align-items: center; justify-content: center; }
+
+.cardName { font-size: var(--fs-sm); color: var(--text-secondary); text-align: center; }
+
+.addBtn {
+  all: unset; cursor: pointer;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--accent); color: white;
+  font-size: 16px; display: flex; align-items: center; justify-content: center;
+  opacity: 0; transition: opacity var(--dur-fast);
+  font-weight: var(--fw-bold);
+}
+.card:hover .addBtn { opacity: 1; }
+
+.empty { color: var(--text-tertiary); font-size: var(--fs-md); padding: 32px; text-align: center; }

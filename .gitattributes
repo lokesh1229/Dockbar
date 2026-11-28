@@ -1,0 +1,14 @@
+# Normalise all text files to LF in the repo; check out as-is on Windows
+* text=auto eol=lf
+
+# Explicitly binary — never mangle
+*.png  binary
+*.ico  binary
+*.icns binary
+*.webp binary
+*.woff binary
+*.woff2 binary
+*.ttf  binary
+*.otf  binary
+*.exe  binary
+*.dll  binary

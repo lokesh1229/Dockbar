@@ -1,0 +1,39 @@
+/* Reference: small tile, CPU% over sparkline, right-aligned */
+.tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: var(--tile-pad-y) var(--tile-pad-x);
+  border-radius: var(--tile-radius);
+  background: var(--tile-bg);
+  border: 1px solid var(--tile-border);
+  min-width: 60px;
+  height: calc(var(--dock-h) - 10px);
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+.tile:hover { background: var(--tile-bg-hover); transform: translateY(-1px); }
+.tile.active { border-color: var(--accent); }
+
+.value {
+  font-size: var(--fs-val);
+  font-weight: var(--fw-semi);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+  line-height: 1;
+}
+.unit { font-size: var(--fs-xs); color: var(--text-secondary); }
+.label { font-size: 9px; color: var(--text-tertiary); line-height: 1; }
+
+/* Flyout */
+.flyout { display: flex; flex-direction: column; gap: 14px; padding: 16px 18px; min-width: 240px; }
+.row { display: flex; align-items: center; gap: 10px; }
+.rowLabel { font-size: var(--fs-sm); color: var(--text-secondary); min-width: 36px; }
+.bigVal {
+  font-size: var(--fs-val); font-weight: var(--fw-semi);
+  font-variant-numeric: tabular-nums; color: var(--text-primary); margin-left: auto;
+}
+.ramBar { flex: 1; height: 5px; background: var(--tile-bg); border-radius: 3px; overflow: hidden; }
+.ramFill { height: 100%; background: var(--accent); border-radius: 3px; transition: width 0.5s var(--ease-out); }

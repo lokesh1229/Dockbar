@@ -1,0 +1,10 @@
+.tile { display: flex; align-items: center; gap: 5px; padding: var(--tile-pad-y) var(--tile-pad-x); border-radius: var(--tile-radius); background: var(--tile-bg); border: 1px solid var(--border); transition: background var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out); }
+.tile:hover { background: var(--tile-bg-hover); transform: translateY(-2px); }
+.tile.active { border-color: var(--accent); }
+.pct { font-size: 12px; font-variant-numeric: tabular-nums; color: var(--text-primary); }
+.flyout { display: flex; flex-direction: column; gap: 12px; padding: 20px; min-width: 180px; }
+.bigRow { display: flex; align-items: center; gap: 10px; }
+.bigVal { font-size: 32px; font-weight: 300; font-variant-numeric: tabular-nums; color: var(--text-primary); }
+.bar { height: 8px; background: var(--tile-bg); border-radius: 4px; overflow: hidden; }
+.fill { height: 100%; border-radius: 4px; transition: width 0.6s var(--ease-out); }
+.status { font-size: 12px; color: var(--text-secondary); }

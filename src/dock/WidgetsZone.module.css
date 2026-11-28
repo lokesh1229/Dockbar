@@ -1,0 +1,57 @@
+.zone {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  gap: 0;
+  padding: 0 var(--zone-pad);
+  overflow: hidden;
+}
+
+/* Three equal-flex sections */
+.section {
+  display: flex;
+  align-items: center;
+  gap: var(--tile-gap);
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+}
+.section:nth-child(2) { justify-content: center; }
+.section:nth-child(3) { justify-content: flex-end; }
+
+/* Each tile wrapper — relative so the minus badge anchors to it */
+.tileWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  height: 100%;
+}
+
+/* Edit-mode minus badge — red circle top-right of each tile */
+.minusBadge {
+  position: absolute;
+  top: 4px;
+  right: -4px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #FF3B30;
+  border: 1.5px solid #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 5;
+  animation: badgePop 0.18s var(--ease-spring) both;
+}
+@keyframes badgePop {
+  from { transform: scale(0); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
